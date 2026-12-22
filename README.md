@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="bob_sessions/thumbnail.png" alt="RepoFlare: know exactly what breaks before you ship it" width="100%" />
+<img src="docs/assets/banner.png" alt="RepoFlare: know exactly what breaks before you ship it" width="100%" />
 
 <h3>Know exactly what breaks before you ship it.</h3>
 
@@ -8,6 +8,7 @@
 
 <p>
   <a href="https://repoflare-api.onrender.com"><img src="https://img.shields.io/badge/Live%20demo-Try%20RepoFlare-F97316?style=for-the-badge" alt="Live demo" /></a>
+  <a href="docs/assets/repoflare-demo.mp4"><img src="https://img.shields.io/badge/Watch%20the%20demo-2%20min-E11D48?style=for-the-badge" alt="Watch the demo" /></a>
   <a href="https://repoflare.vercel.app"><img src="https://img.shields.io/badge/Sample%20report-View-3B82F6?style=for-the-badge" alt="Sample report" /></a>
   <img src="https://img.shields.io/badge/IBM%20Bob%202.0-Hackathon-0F62FE?style=for-the-badge&logo=ibm&logoColor=white" alt="IBM Bob 2.0 Hackathon" />
 </p>
@@ -29,6 +30,16 @@
 </div>
 
 <br />
+
+## See it in action
+
+<div align="center">
+  <a href="docs/assets/repoflare-demo.mp4"><img src="docs/assets/demo.gif" alt="RepoFlare impact analysis in the terminal" width="85%" /></a>
+  <br />
+  <sub><a href="docs/assets/repoflare-demo.mp4"><b>Watch the full demo (2 min)</b></a>: init, analyze, impact, explain and export in the CLI, then the VS Code extension.</sub>
+</div>
+
+---
 
 ## What problem RepoFlare solves
 
