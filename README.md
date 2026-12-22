@@ -1,12 +1,36 @@
-# RepoFlare
+<div align="center">
 
-Repository intelligence: a structured, incrementally-maintained knowledge graph of a codebase, used for change-impact analysis and AI-assisted reasoning — CLI + VS Code extension over a shared Python core.
+<img src="bob_sessions/thumbnail.png" alt="RepoFlare: know exactly what breaks before you ship it" width="100%" />
 
-![RepoFlare Demo](bob_sessions/thumbnail.png)
+<h3>Know exactly what breaks before you ship it.</h3>
 
----
+<p>A knowledge graph of your codebase for change-impact analysis and cited AI explanations.<br/>CLI and VS Code extension over one Python core.</p>
 
-## 🎯 What Problem RepoFlare Solves
+<p>
+  <a href="https://repoflare-api.onrender.com"><img src="https://img.shields.io/badge/Live%20demo-Try%20RepoFlare-F97316?style=for-the-badge" alt="Live demo" /></a>
+  <a href="https://repoflare.vercel.app"><img src="https://img.shields.io/badge/Sample%20report-View-3B82F6?style=for-the-badge" alt="Sample report" /></a>
+  <img src="https://img.shields.io/badge/IBM%20Bob%202.0-Hackathon-0F62FE?style=for-the-badge&logo=ibm&logoColor=white" alt="IBM Bob 2.0 Hackathon" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/DuckDB-graph%20store-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB" />
+  <img src="https://img.shields.io/badge/VS%20Code-extension-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white" alt="VS Code" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Gemini-explain-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
+</p>
+
+<a href="https://repoflare-api.onrender.com"><b>Live demo</b></a> ·
+<a href="#how-it-works"><b>How it works</b></a> ·
+<a href="#how-to-run-the-project"><b>Run it</b></a> ·
+<a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+<a href="#how-ibm-bob-was-used"><b>IBM Bob</b></a>
+
+</div>
+
+<br />
+
+## What problem RepoFlare solves
 
 When developers make changes to a codebase, understanding the downstream impact across files, functions, classes, and tests is challenging. Developers typically grep, guess, or rely on failing CI pipelines to identify what broke.
 
@@ -23,7 +47,31 @@ RepoFlare builds a structured, queryable knowledge graph of a repository stored 
 
 ---
 
-## 🤖 How IBM Bob Was Used
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your repository] --> B[init<br/><sub>snapshot</sub>]
+    B --> C[analyze<br/><sub>files, symbols,<br/>tests, edges</sub>]
+    C --> G[(DuckDB<br/>knowledge graph)]
+    D[git diff<br/><sub>HEAD~1 to HEAD</sub>] --> I[impact<br/><sub>walk the graph backwards</sub>]
+    G --> I
+    I --> R[DIRECT / INDIRECT /<br/>RELATED / POSSIBLE]
+    I --> E[explain<br/><sub>bounded context to the LLM,<br/>line-level citations</sub>]
+    R --> H[HTML report]
+```
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="web/assets/shot-init.png" alt="repoflare init and analyze" /><br/><b>1. Build the graph</b><br/><sub>init and analyze map every file, symbol, test and dependency into DuckDB.</sub></td>
+    <td width="33%" valign="top"><img src="web/assets/shot-impact.png" alt="repoflare impact" /><br/><b>2. See the blast radius</b><br/><sub>impact walks the graph from your diff in milliseconds, with zero AI cost.</sub></td>
+    <td width="33%" valign="top"><img src="web/assets/shot-explain.png" alt="repoflare explain" /><br/><b>3. Get a cited explanation</b><br/><sub>explain sends only the graph-selected context, and every claim cites a line.</sub></td>
+  </tr>
+</table>
+
+---
+
+## How IBM Bob was used
 
 **IBM Bob 2.0** was utilized as an autonomous implementation agent to develop two core, production-grade components of RepoFlare based on architectural specifications:
 
@@ -39,7 +87,7 @@ RepoFlare builds a structured, queryable knowledge graph of a repository stored 
 
 ---
 
-## 🚀 How to Run the Project
+## How to run the project
 
 ### Prerequisites
 - **Python 3.11+**
@@ -149,7 +197,7 @@ filesystem mean for a live demo, are in [`HOW_TO_RUN.md`](HOW_TO_RUN.md) §4.
 
 ---
 
-## 📚 Documentation Links
+## Documentation
 
 - **Plain Words Overview:** [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md)
 - **Detailed Run Instructions:** [`HOW_TO_RUN.md`](HOW_TO_RUN.md)
@@ -158,3 +206,8 @@ filesystem mean for a live demo, are in [`HOW_TO_RUN.md`](HOW_TO_RUN.md) §4.
 - **Data & Graph Models:** [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) | [`docs/GRAPH_MODEL.md`](docs/GRAPH_MODEL.md)
 - **Hackathon Demo Script:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/Tahleels">@Tahleels</a> · MIT License</sub>
+</div>
